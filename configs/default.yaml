@@ -1,0 +1,62 @@
+# Default experiment configuration. Every field maps 1:1 to rlander/params.py.
+# Copy this file and pass --config to any script to change an experiment.
+vehicle:
+  mass: 2.0
+  inertia: [0.022, 0.022, 0.04]
+  arm_length: 0.25
+  prop_radius: 0.127
+  k_thrust: 1.36e-05
+  k_torque_ratio: 0.016
+  omega_min: 80.0
+  omega_max: 950.0
+  motor_tau: 0.035
+  rotor_z_offset: 0.02
+  gear_height: 0.12
+  drag_coeff: [0.25, 0.25, 0.35]
+  foot_offset: 0.15
+  contact_k: 6000.0
+  contact_c: 120.0
+  contact_mu: 0.8
+  contact_visc: 60.0
+ground_effect: {enabled: true, model: sanchez_cuevas, k_body: 2.0, v_ref: 2.5, z_min_ratio: 0.5}
+sensors: {imu_rate: 1000.0, gyro_noise: 0.01, gyro_bias: 0.01, accel_noise: 0.15,
+  accel_bias: 0.08, gyro_vibration: 0.25, accel_vibration: 1.5, mag_noise: 0.02, range_rate: 50.0,
+  range_noise: 0.004, range_min: 0.04, range_max: 4.0, flow_rate: 50.0, flow_noise: 0.03,
+  marker_rate: 30.0, marker_latency: 0.04, marker_noise: 0.01, marker_dropout: 0.05,
+  marker_fov_deg: 80.0, marker_min_height: 0.3, rpm_noise: 0.01}
+control:
+  rate_hz: 1000.0
+  attitude_hz: 500.0
+  velocity_hz: 200.0
+  position_hz: 50.0
+  rate_kp: [0.3, 0.3, 0.25]
+  rate_ki: [0.4, 0.4, 0.2]
+  rate_kd: [0.004, 0.004, 0.0]
+  rate_i_limit: 0.3
+  gyro_lpf_hz: 90.0
+  dterm_lpf_hz: 60.0
+  rpm_notch: true
+  notch_q: 3.0
+  att_kp: [6.0, 6.0, 3.0]
+  max_rate: [3.5, 3.5, 1.5]
+  yaw_weight: 0.4
+  vel_kp: [1.8, 1.8, 4.0]
+  vel_ki: [0.6, 0.6, 2.0]
+  vel_kd: [0.0, 0.0, 0.0]
+  vel_i_limit: 3.0
+  max_tilt_deg: 30.0
+  thrust_min_frac: 0.1
+  thrust_max_frac: 0.9
+  pos_kp: [1.0, 1.0, 1.5]
+  max_vel_xy: 1.5
+  max_vel_up: 1.5
+  max_vel_down: 1.0
+  k_thrust_est_scale: 0.97
+  mass_est_scale: 1.02
+estimator: {attitude: mahony, mahony_kp: 0.3, mahony_ki: 0.01, ekf_rate: 200.0, accel_psd: 0.6,
+  bias_psd: 0.01, history_s: 0.3}
+landing: {search_height: 2.5, acquire_frames: 5, center_tol: 0.1, center_speed_tol: 0.12,
+  center_hold_s: 1.0, descend_fast: 0.5, descend_slow: 0.3, slow_height: 1.0, final_height: 0.3,
+  final_speed: 0.2, lost_timeout: 1.0, abort_climb: 0.5, touchdown_clearance: 0.025,
+  touchdown_hold_s: 0.15, spool_down_s: 0.5}
+sim: {dt: 0.001, duration: 25.0, seed: 0, backend: numpy}

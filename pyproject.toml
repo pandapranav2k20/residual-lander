@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlander"
+version = "0.1.0"
+description = "Quadrotor landing testbed: cascaded feedforward+PID control, EKF, marker vision, and a spectrally normalized ground-effect residual learned in PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pranav Veerubhotla" }]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+mujoco = ["mujoco>=3.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["rlander*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

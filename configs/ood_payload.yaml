@@ -1,0 +1,10 @@
+# Out-of-distribution test: conditions the residual network never saw in training.
+#   +15 % mass (payload), stronger body lift in ground effect (K_b 2.0 -> 3.0),
+#   and 20 % more rotor drag. The controller's own mass estimate is NOT updated.
+vehicle:
+  mass: 2.3
+  drag_coeff: [0.30, 0.30, 0.42]
+ground_effect:
+  k_body: 3.0
+control:
+  mass_est_scale: 0.887   # controller still believes 2.04 kg
