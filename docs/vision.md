@@ -5,8 +5,7 @@
 ## Renderer (`vision/render.py`)
 
 A ray-cast pinhole camera looking down the body −z axis (80° FOV), rendered at 2× and
-box-filtered to 64×64. It stands in for the STM32N6 camera pipeline output (DCMIPP crop
-+ downscale + grayscale). Each sample randomises:
+box-filtered to 64×64. It stands in for the STM32N6 camera pipeline output (DCMIPP crop + downscale + grayscale). Each sample randomises:
 
 * height 0.35-5 m (log-uniform), offset, ±20° tilt, any yaw;
 * background: base level, low-frequency texture, tiled floors, dark/bright square decoys;
