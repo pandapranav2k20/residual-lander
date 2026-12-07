@@ -7,7 +7,7 @@ ground. A conventional cascaded controller does not know this, so the vehicle "f
 it falls behind its descent profile while the integrator slowly winds up. This repo
 builds the full landing stack in simulation and learns that missing force from flight
 data with a **spectrally normalised MLP in PyTorch**, used as feedforward in the thrust
-loop (in the style of Neural-Lander).
+loop.
 
 ![Landing comparison](docs/img/landing_comparison.png)
 
