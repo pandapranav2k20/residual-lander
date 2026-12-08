@@ -68,15 +68,44 @@ Details: [architecture](docs/architecture.md) · [control loops](docs/control.md
 
 ## Quick start
 
-```bash
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # or your platform's build
-pip install -e ".[dev,mujoco]"
+**Requirements:** Python 3.10+ and pip ≥ 21.3. On Apple Silicon Macs (M1–M4), Python must
+run **natively (arm64), not under Rosetta**: MuJoCo has no prebuilt Intel-Mac wheel, and
+pip will try (and fail) to compile it from source. Check with:
 
-python scripts/run_landing.py                                    # PID only
-python scripts/run_landing.py --residual models/residual.npz     # with the learned residual
-python scripts/run_landing.py --residual models/residual.npz --vision cnn   # CNN marker sensor in the loop
-python scripts/run_landing.py --backend mujoco                   # MuJoCo physics
-pytest -q                                                        # 18 tests, ~30 s
+```bash
+python -c "import platform; print(platform.machine())"   # Apple Silicon: must print arm64
+```
+
+### macOS (Apple Silicon) with conda
+
+```bash
+# Works with Miniforge (native by default) or an Intel Anaconda install:
+CONDA_SUBDIR=osx-arm64 conda create -n rlander python=3.11 -y
+conda activate rlander
+conda config --env --set subdir osx-arm64     # keep this env native
+
+python -m pip install --upgrade pip
+pip install torch
+pip install -e ".[dev,mujoco]"
+pytest -q                                     # 18 tests
+```
+
+### Linux / CI (venv)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[dev,mujoco]"
+pytest -q
+```
+
+### Without MuJoCo
+
+Everything except the MuJoCo backend works without it (its test is skipped):
+
+```bash
+pip install -e ".[dev]"
 ```
 
 Trained models are checked in (`models/`), so everything above runs without training.
