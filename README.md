@@ -218,6 +218,9 @@ tests/            pytest suite (runs in CI)
 
 ## References
 
+* G. Shi, X. Shi, M. O'Connell, R. Yu, K. Azizzadenesheli, A. Anandkumar, Y. Yue,
+  S.-J. Chung, *Neural Lander: Stable Drone Landing Control Using Learned Dynamics*,
+  ICRA 2019.
 * P. J. Sanchez-Cuevas, G. Heredia, A. Ollero, *Characterization of the Aerodynamic Ground
   Effect and Its Influence in Multirotor Control*, Int. J. Aerospace Engineering, 2017.
 * I. C. Cheeseman, W. E. Bennett, *The Effect of the Ground on a Helicopter Rotor in
